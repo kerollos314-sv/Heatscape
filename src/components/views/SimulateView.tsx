@@ -21,11 +21,13 @@ import {
 interface SimulateViewProps {
   district: District;
   onNavigateToOptimize: (initialConfig?: InterventionConfig) => void;
+  onDistrictChange?: (newDistrict: District) => void;
 }
 
 export const SimulateView: React.FC<SimulateViewProps> = ({
   district,
   onNavigateToOptimize,
+  onDistrictChange,
 }) => {
   // Intervention slider states
   const [config, setConfig] = useState<InterventionConfig>({
@@ -102,6 +104,7 @@ export const SimulateView: React.FC<SimulateViewProps> = ({
           <div className="h-[460px] w-full">
             <HeatMapCanvas
               district={district}
+              onDistrictChange={onDistrictChange}
               modifiedGrid={simulation.modifiedGrid}
               showBeforeAfterSplit={true}
               showTreeCandidates={true}

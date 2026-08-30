@@ -1,7 +1,7 @@
 import { District, HeatGridPoint, SmartTreeCandidate, CoolingCorridor, VerificationRecord } from "@/types";
 
 // Helper to generate dense, ultra-crisp spatial thermal grids (12x12 = 144 micro-zones)
-function generateGrid(
+export function generateGrid(
   centerLat: number,
   centerLng: number,
   basePeak: number,
@@ -21,8 +21,6 @@ function generateGrid(
 
       // Spatial micro-variation based on simulated urban canyon, asphalt density, and park sinks
       const distFromCenter = Math.sqrt(latOffset * latOffset + lngOffset * lngOffset) / (rows * spacing);
-      
-      // Corridors along central axis (e.g. main transit avenue)
       const isTransitCorridor = Math.abs(c - cols / 2) <= 1;
       const isParkZone = (r === 2 || r === 3) && (c === 8 || c === 9);
 
@@ -66,6 +64,138 @@ function generateGrid(
     }
   }
   return points;
+}
+
+/**
+ * Dynamically generate custom district data for any user-selected coordinates or search result
+ */
+export function createCustomDistrict(
+  name: string,
+  city: string,
+  state: string,
+  lat: number,
+  lng: number,
+  customPolygon?: [number, number][]
+): District {
+  const basePeak = Number((38.0 + Math.random() * 5.5).toFixed(1));
+  const baseAvg = Number((basePeak - 4.5).toFixed(1));
+  const currentRisk = Math.min(95, Math.floor(75 + Math.random() * 20));
+
+  const polygonCoordinates: [number, number][] = customPolygon && customPolygon.length >= 3
+    ? customPolygon
+    : [
+        [lat - 0.012, lng - 0.014],
+        [lat + 0.012, lng - 0.014],
+        [lat + 0.012, lng + 0.014],
+        [lat - 0.012, lng + 0.014],
+      ];
+
+  const gridPoints = generateGrid(lat, lng, basePeak);
+
+  const candidates: SmartTreeCandidate[] = [
+    {
+      id: `tree-custom-1`,
+      lat: Number((lat + 0.002).toFixed(6)),
+      lng: Number((lng - 0.003).toFixed(6)),
+      priorityScore: 9.6,
+      coolingPotential: "EXTREME",
+      estimatedCost: 1450,
+      nearbyPopulation: 3200,
+      vulnerabilityIndex: 86,
+      surfaceType: "Sidewalk Corridor",
+      existingCanopyPercent: 5.2,
+      recommendedSpecies: "Desert Ironwood & Live Oak",
+      selected: true,
+    },
+    {
+      id: `tree-custom-2`,
+      lat: Number((lat - 0.002).toFixed(6)),
+      lng: Number((lng + 0.002).toFixed(6)),
+      priorityScore: 9.2,
+      coolingPotential: "HIGH",
+      estimatedCost: 1350,
+      nearbyPopulation: 2800,
+      vulnerabilityIndex: 82,
+      surfaceType: "Transit Island",
+      existingCanopyPercent: 6.8,
+      recommendedSpecies: "Palo Verde & Mesquite",
+      selected: true,
+    },
+    {
+      id: `tree-custom-3`,
+      lat: Number((lat + 0.004).toFixed(6)),
+      lng: Number((lng + 0.003).toFixed(6)),
+      priorityScore: 8.8,
+      coolingPotential: "HIGH",
+      estimatedCost: 1200,
+      nearbyPopulation: 2400,
+      vulnerabilityIndex: 78,
+      surfaceType: "Pedestrian Plaza",
+      existingCanopyPercent: 8.5,
+      recommendedSpecies: "Desert Willow",
+      selected: true,
+    },
+  ];
+
+  const corridors: CoolingCorridor[] = [
+    {
+      id: `corr-custom-1`,
+      name: `${city} Central Green Arterial`,
+      startPoint: [lat - 0.008, lng],
+      endPoint: [lat + 0.008, lng],
+      pathCoordinates: [
+        [lat - 0.008, lng],
+        [lat - 0.002, lng],
+        [lat + 0.004, lng],
+        [lat + 0.008, lng],
+      ],
+      lengthMeters: 1750,
+      connectedGreenSpaces: ["Civic Plaza", "Public Park"],
+      peopleReached: 16400,
+      estimatedCost: 580000,
+      modeledCooling: 2.1,
+    },
+  ];
+
+  const id = `district-${Date.now()}`;
+
+  // Store in candidate/corridor registries
+  SMART_TREE_CANDIDATES[id] = candidates;
+  COOLING_CORRIDORS[id] = corridors;
+
+  return {
+    id,
+    name: name || `${city} Custom Analysis Zone`,
+    city: city || "Selected City",
+    state: state || "US",
+    center: { lat, lng },
+    zoom: 15,
+    bounds: [
+      { lat: lat - 0.015, lng: lng - 0.018 },
+      { lat: lat + 0.015, lng: lng + 0.018 },
+    ],
+    polygonCoordinates,
+    totalAreaKm2: 4.2,
+    population: 42000,
+    vulnerablePopulation: 19500,
+    baselinePeakTemp: basePeak,
+    baselineAvgTemp: baseAvg,
+    currentHeatRisk: currentRisk,
+    riskLevel: currentRisk >= 85 ? "EXTREME" : "HIGH",
+    currentCanopyCover: Number((7.0 + Math.random() * 8.0).toFixed(1)),
+    currentImperviousCover: Number((70.0 + Math.random() * 15.0).toFixed(1)),
+    gridPoints,
+    diurnalCycle: [
+      { hour: 0, temp: baseAvg - 4.5, heatIndex: baseAvg - 3.8 },
+      { hour: 4, temp: baseAvg - 7.0, heatIndex: baseAvg - 6.5 },
+      { hour: 8, temp: baseAvg - 1.5, heatIndex: baseAvg - 0.5 },
+      { hour: 12, temp: basePeak - 1.5, heatIndex: basePeak + 0.2 },
+      { hour: 14, temp: basePeak, heatIndex: basePeak + 2.0 },
+      { hour: 16, temp: basePeak - 0.5, heatIndex: basePeak + 1.2 },
+      { hour: 18, temp: baseAvg + 1.8, heatIndex: baseAvg + 3.0 },
+      { hour: 21, temp: baseAvg - 1.0, heatIndex: baseAvg },
+    ],
+  };
 }
 
 export const DISTRICTS: District[] = [

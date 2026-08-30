@@ -22,12 +22,14 @@ interface ActViewProps {
   district: District;
   selectedSolution: ParetoSolution;
   onOpenReport: () => void;
+  onDistrictChange?: (newDistrict: District) => void;
 }
 
 export const ActView: React.FC<ActViewProps> = ({
   district,
   selectedSolution,
   onOpenReport,
+  onDistrictChange,
 }) => {
   const [selectedCandidate, setSelectedCandidate] = useState<SmartTreeCandidate | null>(null);
 
@@ -118,6 +120,7 @@ export const ActView: React.FC<ActViewProps> = ({
           <div className="h-[460px] w-full">
             <HeatMapCanvas
               district={district}
+              onDistrictChange={onDistrictChange}
               showTreeCandidates={true}
               showCorridors={true}
               selectedCandidateId={selectedCandidate?.id}

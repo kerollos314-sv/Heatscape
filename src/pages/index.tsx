@@ -57,6 +57,10 @@ export default function Home() {
     setCurrentView("overview");
   };
 
+  const handleDistrictChange = (district: District) => {
+    setCurrentDistrict(district);
+  };
+
   const handleApplyAgentPlan = (plan: ParetoSolution) => {
     setSelectedSolution(plan);
     setCurrentView("act");
@@ -118,11 +122,15 @@ export default function Home() {
                   drivers={drivers}
                   onNavigateToExplain={() => setCurrentView("explain")}
                   onNavigateToSimulate={() => setCurrentView("simulate")}
+                  onDistrictChange={handleDistrictChange}
                 />
               )}
 
               {currentView === "measure" && (
-                <MeasureView district={currentDistrict} />
+                <MeasureView
+                  district={currentDistrict}
+                  onDistrictChange={handleDistrictChange}
+                />
               )}
 
               {currentView === "explain" && (
@@ -137,6 +145,7 @@ export default function Home() {
                 <SimulateView
                   district={currentDistrict}
                   onNavigateToOptimize={() => setCurrentView("optimize")}
+                  onDistrictChange={handleDistrictChange}
                 />
               )}
 
@@ -154,6 +163,7 @@ export default function Home() {
                   district={currentDistrict}
                   selectedSolution={selectedSolution}
                   onOpenReport={() => setIsReportOpen(true)}
+                  onDistrictChange={handleDistrictChange}
                 />
               )}
 
