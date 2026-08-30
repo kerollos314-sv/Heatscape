@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #081018;
+  --surface-1: #0D1721;
+  --surface-2: #12212D;
+  --surface-3: #172A38;
+  --border: #233847;
+
+  --text-primary: #F4F8FA;
+  --text-secondary: #A9BBC6;
+  --text-muted: #718692;
+
+  --accent-teal: #31D7C4;
+  --accent-blue: #4AA8FF;
+
+  --success: #4ED7A1;
+  --warning: #F3B74F;
+  --danger: #FF6B5B;
+  --extreme: #FF3D4F;
+  --heat: #FF8A45;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Monospace numeric styling */
+.font-mono-numbers {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: "tnum" on, "zero" on;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #081018;
+}
+::-webkit-scrollbar-thumb {
+  background: #233847;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #31D7C4;
+}
+
+/* Range input customization */
+input[type="range"] {
+  -webkit-appearance: none;
+  background: #172A38;
+  height: 6px;
+  border-radius: 4px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #31D7C4;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(49, 215, 196, 0.5);
+  border: 2px solid #081018;
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Leaflet Dark Mode Customization */
+.leaflet-container {
+  background: #081018 !important;
+  font-family: inherit;
+}
+.leaflet-bar a {
+  background-color: #0D1721 !important;
+  border-color: #233847 !important;
+  color: #F4F8FA !important;
+}
+.leaflet-bar a:hover {
+  background-color: #172A38 !important;
+  color: #31D7C4 !important;
+}
+.leaflet-popup-content-wrapper {
+  background: #0D1721 !important;
+  color: #F4F8FA !important;
+  border: 1px solid #233847 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+.leaflet-popup-tip {
+  background: #0D1721 !important;
+  border: 1px solid #233847 !important;
+}
+
+/* Print Stylesheet for Climate Action Report */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .report-page {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
